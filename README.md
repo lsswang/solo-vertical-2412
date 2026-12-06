@@ -84,3 +84,22 @@ python3 -m unittest tests.test_carbonchain -v
 | 2026-05-10 | trustee | 延办 `detail-grant-missing-or-expired`，不得用过期明细 |
 | 2026-05-10 | witness | 出 100（共认坐标 5/2 已核准；报告只含 WIT- 见证号，无片坐标） |
 | 2026-05-01 | witness | 延办 `awaiting-common-coordinates`（坐标未就绪） |
+
+## 扩展场景：飞行教室值班与领台（flightschool）
+
+本仓库的虚构航程报告被「飞行教室」用来核学员带飞经历（学员只操作桌面
+模拟器）。新增 `flightschool` 包与新入口 `python -m flightschool.cli`
+（根目录 `duty.py`），在不改动 carbonchain 核心的前提下消费报告版本族：
+验收人经新入口递两名学员的接班申请、实际开课、查开过的课并保存完成记录；
+新证未实际签出或新版不覆盖申请范围时不开对应资格；旧签注引用的原版本
+永久可回查；唯一教师时段耗尽后不得再排。
+
+完整题面映射、值班结论与命令见 **[`SCHOOL_DUTY.md`](SCHOOL_DUTY.md)**。
+
+```bash
+# 值班表逐项核示例（45 项断言，含航程依据/教师/设施三类变异）
+python3 baseline_checks/duty_roster_check.py
+
+# 全部测试：carbonchain 21 项 + flightschool 22 项
+python3 -m unittest discover -s tests
+```

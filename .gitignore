@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+var/
+*.tmp
+.DS_Store
+.worktrees/
